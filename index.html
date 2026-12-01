@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs, Bugs & Stand-Ups | ESP Course for Engineering & IT</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061024;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #273549;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 25%, rgba(129, 140, 248, 0.14), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--success));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+    }
+
+    .visual-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.75), rgba(17, 24, 39, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 24px 0 64px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive Syllabus Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .syllabus-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .syllabus-panel.active {
+      display: block;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .detail-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .detail-box h4 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .detail-box p, .detail-box li {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .detail-box ul {
+      padding-left: 18px;
+    }
+
+    /* Perks & Enrollment */
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .check {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .enroll-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(17, 24, 39, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-msg {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2, .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Docs, Bugs &amp; Stand-Ups</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#why">Why This Course</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#enroll">Enroll</a>
+      </nav>
+      <a href="#enroll" class="btn btn-primary">Apply Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">ESP for Engineering &amp; IT • CEFR B1 → B2</div>
+          <h1>Practical English for <span class="gradient-text">Global Engineering &amp; IT</span></h1>
+          <p>
+            Master technical documentation, clear bug reporting, Agile stand-ups, and high-impact project pitches
+            through hands-on tasks built for Software Engineering, IT, Systems, and Computer Science learners.
+          </p>
+          <div class="hero-actions">
+            <a href="#enroll" class="btn btn-primary">Reserve Your Spot</a>
+            <a href="#syllabus" class="btn btn-secondary">Explore 8-Week Syllabus</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>8 Weeks</strong> (32 Hours)</div>
+            <div><strong>Tue &amp; Thu</strong> • 18:30–20:30</div>
+            <div><strong>Blended</strong> + GitHub Labs</div>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <!-- Custom SVG Tech & Agile Visual -->
+          <svg viewBox="0 0 520 340" width="100%" height="auto" role="img" aria-label="Engineering English workflow diagram showing GitHub docs, Jira bug triage, and Agile stand-ups">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#818cf8" stop-opacity="0.25"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="504" height="324" rx="16" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+            <rect x="24" y="24" width="472" height="36" rx="8" fill="#1e293b"/>
+            <circle cx="44" cy="42" r="6" fill="#f87171"/>
+            <circle cx="64" cy="42" r="6" fill="#fbbf24"/>
+            <circle cx="84" cy="42" r="6" fill="#34d399"/>
+            <text x="112" y="47" fill="#94a3b8" font-family="monospace" font-size="13">sprint-08 // global-engineering-english</text>
+
+            <!-- Card 1 -->
+            <rect x="28" y="78" width="215" height="106" rx="12" fill="url(#g1)" stroke="#38bdf8" stroke-opacity="0.45"/>
+            <text x="44" y="104" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="700">01 / DOCS &amp; READMEs</text>
+            <text x="44" y="128" fill="#e2e8f0" font-family="monospace" font-size="12">$ git clone repo.git</text>
+            <text x="44" y="148" fill="#94a3b8" font-family="sans-serif" font-size="12">Clear setup steps, APIs &amp;</text>
+            <text x="44" y="165" fill="#94a3b8" font-family="sans-serif" font-size="12">security permissions.</text>
+
+            <!-- Card 2 -->
+            <rect x="263" y="78" width="229" height="106" rx="12" fill="#1e293b" stroke="#475569"/>
+            <text x="279" y="104" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">02 / BUGS &amp; ROOT CAUSE</text>
+            <text x="279" y="128" fill="#e2e8f0" font-family="monospace" font-size="12">ERR_TIMEOUT @ 502</text>
+            <text x="279" y="148" fill="#94a3b8" font-family="sans-serif" font-size="12">Jira tickets, stack traces &amp;</text>
+            <text x="279" y="165" fill="#94a3b8" font-family="sans-serif" font-size="12">2-min daily stand-up updates.</text>
+
+            <!-- Bottom Banner -->
+            <rect x="28" y="202" width="464" height="110" rx="12" fill="#111827" stroke="#818cf8" stroke-opacity="0.45"/>
+            <text x="44" y="230" fill="#a5b4fc" font-family="sans-serif" font-size="13" font-weight="700">03 / AGILE STAND-UPS &amp; TECH PITCHES</text>
+            <text x="44" y="254" fill="#cbd5e1" font-family="sans-serif" font-size="12.5">Negotiate trade-offs, compare stacks, and pitch prototypes in 5 minutes.</text>
+            <rect x="44" y="272" width="180" height="8" rx="4" fill="#1e293b"/>
+            <rect x="44" y="272" width="142" height="8" rx="4" fill="url(#g2)"/>
+            <text x="236" y="280" fill="#34d399" font-family="monospace" font-size="11.5">CEFR B1 → B2 Target</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="container stats">
+        <div class="stat-box">
+          <div class="stat-num">8 Weeks</div>
+          <div class="stat-label">32 instructional hours (4 hrs/week)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">B1 → B2</div>
+          <div class="stat-label">CEFR progression for tech roles</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">Blended</div>
+          <div class="stat-label">Live workshops + GitHub tasks</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3 Perks</div>
+          <div class="stat-label">Certificate, README review &amp; mock interview</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Needs -->
+    <section id="why">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Target Needs Analysis</div>
+          <h2>Bridge Technical Skill with Global Communication</h2>
+          <p class="section-sub">
+            Strong coding skills aren't enough when specs are misread, bugs lack reproduction steps, or trade-offs
+            go unexplained. This course trains you for three real workplace demands:
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">01</div>
+            <h3>Technical Documentation</h3>
+            <p>
+              Read API specs, system guides, and manuals accurately—and rewrite messy GitHub documentation into clear,
+              safe installation instructions.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">02</div>
+            <h3>Process &amp; Bug Reporting</h3>
+            <p>
+              Diagnose root causes, explain system workflows, write actionable bug reports, and deliver concise updates
+              in daily stand-ups.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">03</div>
+            <h3>Agile Teams &amp; Pitches</h3>
+            <p>
+              Collaborate across distributed teams, compare tech stacks, justify trade-offs, and present prototypes to
+              clients and engineers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Syllabus -->
+    <section id="syllabus">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">8-Week Course Content</div>
+          <h2>Task-Based &amp; Problem-Based Modules</h2>
+          <p class="section-sub">
+            Select a unit below to inspect its specialized vocabulary, target grammar, and authentic engineering task.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="u1" role="tab">Unit 1: Documentation</button>
+          <button class="tab-btn" data-tab="u2" role="tab">Unit 2: Processes &amp; Bugs</button>
+          <button class="tab-btn" data-tab="u3" role="tab">Unit 3: Agile &amp; Pitching</button>
+        </div>
+
+        <div class="syllabus-panel active" id="u1">
+          <h3>Unit 1: Reading and Writing Technical Documentation</h3>
+          <p class="section-sub">Focus: Step-by-step setup guides, system requirements, and safety/error warnings (Reading &amp; Writing).</p>
+          <div class="pill-list">
+            <span class="pill">deployment</span>
+            <span class="pill">scalability</span>
+            <span class="pill">latency</span>
+            <span class="pill">parameters</span>
+            <span class="pill">deprecation</span>
+            <span class="pill">compliance</span>
+            <span class="pill">prerequisites</span>
+            <span class="pill">syntax</span>
+            <span class="pill">repository</span>
+            <span class="pill">authentication</span>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Target Grammar &amp; Structures</h4>
+              <ul>
+                <li><strong>Passive voice</strong> for system behavior (<em>"The data is encrypted before it is sent"</em>)</li>
+                <li><strong>Imperative verbs</strong> for instructions (<em>"Clone the repository and start the app"</em>)</li>
+                <li><strong>Modals</strong> (<em>must, should, may, must not</em>) for rules and permissions</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Authentic Course Task</h4>
+              <p>
+                Analyze an authentic open-source API specification (e.g., Stripe API Docs or AWS Guides) and rewrite a
+                poorly structured, ambiguous GitHub file so developers can install and use it smoothly.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="syllabus-panel" id="u2">
+          <h3>Unit 2: Explaining Processes and Reporting Bugs</h3>
+          <p class="section-sub">Focus: System workflows, root causes, bug triage, and practical fixes (Listening, Speaking &amp; Writing).</p>
+          <div class="pill-list">
+            <span class="pill">bottleneck</span>
+            <span class="pill">root cause</span>
+            <span class="pill">rollback</span>
+            <span class="pill">patch</span>
+            <span class="pill">outage</span>
+            <span class="pill">threshold</span>
+            <span class="pill">diagnostics</span>
+            <span class="pill">bug reproduction</span>
+            <span class="pill">stack trace</span>
+            <span class="pill">mitigation</span>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Target Grammar &amp; Structures</h4>
+              <ul>
+                <li><strong>Cause-and-effect connectors:</strong> <em>due to, resulting in, consequently, triggered by</em></li>
+                <li><strong>2nd &amp; 3rd conditionals:</strong> <em>"If we had increased the memory limit, the app would not have crashed"</em></li>
+                <li><strong>Past simple vs. present perfect:</strong> separating resolved incidents from ongoing issues</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Authentic Course Task</h4>
+              <p>
+                Inspect a simulated server error log, write a structured Jira bug report (steps to reproduce, expected vs.
+                actual behavior), and deliver a 2-minute daily stand-up update.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="syllabus-panel" id="u3">
+          <h3>Unit 3: Working in Agile Teams and Pitching Projects</h3>
+          <p class="section-sub">Focus: Sprint planning, comparing tech stacks, negotiating trade-offs, and client pitches (Speaking &amp; Listening).</p>
+          <div class="pill-list">
+            <span class="pill">sprint</span>
+            <span class="pill">backlog</span>
+            <span class="pill">milestone</span>
+            <span class="pill">stakeholder</span>
+            <span class="pill">trade-off</span>
+            <span class="pill">prototype</span>
+            <span class="pill">ROI</span>
+            <span class="pill">bandwidth</span>
+            <span class="pill">feasibility</span>
+            <span class="pill">deliverable</span>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Target Grammar &amp; Structures</h4>
+              <ul>
+                <li><strong>Transition phrases</strong> for clear technical presentations and diagrams</li>
+                <li><strong>Comparatives &amp; superlatives</strong> to evaluate competing tools and stacks</li>
+                <li><strong>Polite negotiation &amp; disagreement:</strong> <em>"While tool X is faster to set up, tool Y is easier to scale in the long run"</em></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Authentic Course Task</h4>
+              <p>
+                Participate in an international sprint planning role-play and deliver a 5-minute prototype pitch to
+                non-technical clients and technical reviewers, followed by live Q&amp;A.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assessment & Perks -->
+    <section id="assessment">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Methodology &amp; Evaluation</div>
+          <h2>Real Simulations Instead of Isolated Grammar Tests</h2>
+          <p class="section-sub">
+            Built on Task-Based Language Teaching (TBLT) and Problem-Based Learning (PBL) with Agile team roles:
+            Lead Developer, QA Tester, DevOps Specialist, and Product Manager.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">F</div>
+            <h3>Formative: Live Incident &amp; Daily Stand-Up</h3>
+            <p>
+              Respond to a sudden cloud server slowdown under time pressure: read the error summary, file a clear Jira
+              bug report, and join a 5-minute team meeting to explain the issue and propose a fix.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">S</div>
+            <h3>Summative: Tech Stack Pitch &amp; Technical Q&amp;A</h3>
+            <p>
+              In pairs, deliver a structured 5-minute presentation pitching a software prototype or system upgrade to
+              simulated international clients and senior engineers, defending design choices in live Q&amp;A.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits & Enrollment Form -->
+    <section id="enroll">
+      <div class="container grid-2">
+        <div>
+          <div class="eyebrow">Included With Enrollment</div>
+          <h2>Career-Ready Extras</h2>
+          <p class="section-sub" style="margin-bottom: 22px;">
+            Schedules run <strong>Tuesdays &amp; Thursdays, 18:30–20:30</strong> across 8 weeks in a blended format.
+          </p>
+          <div class="perk-item">
+            <span class="check">✓</span>
+            <div><strong>Digital Certificate of Completion</strong> — Documenting your 32-hour ESP engineering training.</div>
+          </div>
+          <div class="perk-item">
+            <span class="check">✓</span>
+            <div><strong>Personalized GitHub README Portfolio Review</strong> — Actionable feedback on your technical writing.</div>
+          </div>
+          <div class="perk-item">
+            <span class="check">✓</span>
+            <div><strong>Simulated Technical Job Interview Workshop</strong> — Practice explaining projects and debugging clearly.</div>
+          </div>
+        </div>
+
+        <div class="enroll-box">
+          <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Course Pre-Registration</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 18px;">
+            Demo registration form for the ESP Fair showcase.
+          </p>
+          <form id="enrollForm">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" type="text" placeholder="e.g., Mateo Ortiz" required />
+            </div>
+            <div class="form-group">
+              <label for="email">University or Work Email</label>
+              <input id="email" type="email" placeholder="mateo.ortiz@example.edu" required />
+            </div>
+            <div class="form-group">
+              <label for="track">Background / Role</label>
+              <select id="track">
+                <option>Software Engineering</option>
+                <option>Information Technology (IT)</option>
+                <option>Systems Engineering</option>
+                <option>Computer Science</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Interest</button>
+            <div class="form-msg" id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Docs, Bugs &amp; Stand-Ups</strong> • ESP &amp; CLIL Course Plan (Universidad de Cuenca, 2026)
+      </div>
+      <div>
+        Designed by Raquel Aguirre, Tatiana Pérez, Génesis Ramírez &amp; Elkin Velasquez
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.syllabus-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-tab');
+        tabs.forEach((t) => t.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    const form = document.getElementById('enrollForm');
+    const msg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const track = document.getElementById('track').value;
+      msg.style.display = 'block';
+      msg.textContent = `Thanks, ${name}! Your interest for the ${track} cohort (Tue & Thu, 18:30–20:30) has been recorded in this demo.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>.
